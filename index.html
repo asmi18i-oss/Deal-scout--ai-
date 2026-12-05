@@ -20,7 +20,7 @@
     .deal-card:hover {
       transform: translateY(-4px);
       border-color: #93C5FD;
-      box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.16);
     }
   </style>
 </head>
@@ -32,7 +32,7 @@
   </div>
 
   <!-- White Sticky Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3">
         <div id="brandAvatarBox" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm overflow-hidden shrink-0">
@@ -67,7 +67,7 @@
   </header>
 
   <!-- Clean White & Soft Blue Hero Section -->
-  <section class="bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-b border-slate-200">
+  <section class="bg-gradient-to-b from-blue-50/80 via-white to-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-center">
       <!-- Left Copy -->
       <div class="lg:col-span-7 space-y-5">
@@ -117,9 +117,7 @@
             </span>
           </div>
 
-          <div id="spotlightCard" class="space-y-4">
-            <!-- Populated by JS -->
-          </div>
+          <div id="spotlightCard" class="space-y-4"></div>
 
           <div class="flex items-center justify-between mt-5 pt-3 border-t border-slate-100">
             <div id="spotlightDots" class="flex items-center gap-1.5"></div>
@@ -152,9 +150,7 @@
     </div>
 
     <!-- Product Cards Grid -->
-    <div id="cardsContainer" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated by JS -->
-    </div>
+    <div id="cardsContainer" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </main>
 
   <!-- Partner Savings Comparison Table -->
@@ -176,9 +172,7 @@
               <th class="py-3.5 px-5 text-right">Direct Link</th>
             </tr>
           </thead>
-          <tbody id="compareTableBody" class="divide-y divide-slate-200">
-            <!-- Populated by JS -->
-          </tbody>
+          <tbody id="compareTableBody" class="divide-y divide-slate-200"></tbody>
         </table>
       </div>
     </div>
@@ -238,8 +232,8 @@
     </div>
   </footer>
 
-  <!-- EXACT ORIGINAL WHITE LOGIN MODAL (Seller Portal & Multi-User Login) -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- WHITE LOGIN MODAL (Seller Portal & Multi-User Login) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-6 sm:p-7 relative">
       <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
 
@@ -248,7 +242,7 @@
 
       <!-- Tabs -->
       <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5 text-xs font-bold">
-        <button id="tabSignIn" onclick="switchAuthTab('signin')" class="py-2 rounded-lg bg-white text-slate-900 shadow-xs transition">Seller Sign In</button>
+        <button id="tabSignIn" onclick="switchAuthTab('signin')" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Seller Sign In</button>
         <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Create Account</button>
       </div>
 
@@ -294,15 +288,15 @@
     </div>
   </div>
 
-  <!-- WHITE SELLER STUDIO MODAL -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+  <!-- FULL SELLER DASHBOARD / STUDIO MODAL (White & Blue Theme) -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-4xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <!-- Top Bar -->
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div class="flex items-center gap-3">
-          <img id="studioUserPhoto" src="" alt="" class="w-9 h-9 rounded-full border border-blue-300 hidden object-cover" />
+          <img id="studioUserPhoto" src="" alt="" class="w-10 h-10 rounded-full border border-blue-300 hidden object-cover" />
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">Seller Studio — Cloud Workspace</h3>
+            <h3 class="text-lg font-extrabold text-slate-900">Seller Dashboard & White-Label Studio</h3>
             <p id="studioSubtitle" class="text-xs text-blue-600 font-medium">Cloud Synced</p>
           </div>
         </div>
@@ -314,6 +308,22 @@
 
       <!-- Scrollable Studio Body -->
       <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Quick Seller KPI Stats -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">Active Deals on Store</div>
+            <div id="statTotalDeals" class="text-xl font-extrabold text-slate-900 mt-0.5">8</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">Connected Networks</div>
+            <div class="text-xl font-extrabold text-blue-600 mt-0.5">4 Active</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">Storefront Status</div>
+            <div class="text-xl font-extrabold text-emerald-600 mt-0.5">● Live</div>
+          </div>
+        </div>
+
         <!-- Public Storefront Link Box -->
         <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -328,9 +338,9 @@
 
         <!-- Studio Tabs -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-          <button onclick="switchStudioSection('brand')" id="sTab-brand" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Brand, Name & Link Manager</button>
-          <button onclick="switchStudioSection('deals')" id="sTab-deals" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Add & Manage Deals</button>
-          <button onclick="switchStudioSection('license')" id="sTab-license" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Sell & License App</button>
+          <button onclick="switchStudioSection('brand')" id="sTab-brand" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">1. Brand, Name & Link Manager</button>
+          <button onclick="switchStudioSection('deals')" id="sTab-deals" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">2. Add & Manage Deals</button>
+          <button onclick="switchStudioSection('license')" id="sTab-license" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">3. Sell & License App</button>
         </div>
 
         <!-- TAB 1: Brand, Name & Link Manager -->
@@ -352,8 +362,12 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">Support Email</label>
               <input id="inEmail" type="email" placeholder="support@dealscout.ai" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hero Tagline / Store Description</label>
+              <input id="inTagline" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Amazon Associates Tag</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Amazon Associates Tag (e.g. satyamai-21)</label>
               <input id="inAmazon" type="text" placeholder="yourtag-21" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
@@ -382,7 +396,7 @@
         <div id="sSec-deals" class="hidden space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Product / Deal Title</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product / Deal Title *</label>
               <input id="dTitle" type="text" placeholder="Sony WH-CH520 Wireless Headphones" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
@@ -395,20 +409,32 @@
               </select>
             </div>
             <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Sale Price / Offer Text</label>
+              <input id="dPrice" type="text" placeholder="₹3,490" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Original MRP (Strikethrough)</label>
+              <input id="dMrp" type="text" placeholder="₹5,990" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Discount Badge</label>
+              <input id="dBadge" type="text" placeholder="42% OFF" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Partner Network Label</label>
+              <input id="dNetwork" type="text" placeholder="Amazon / EarnKaro" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Product Image URL (Optional)</label>
               <input id="dImg" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Discount Badge</label>
-              <input id="dBadge" type="text" placeholder="45% OFF" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Affiliate / Product Link</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Affiliate / Product Link *</label>
               <input id="dUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
           <button onclick="publishCustomProduct()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">
-            + Add Deal Card
+            + Add Deal Card to Storefront
           </button>
 
           <div id="customDealsList" class="space-y-2 pt-3 border-t border-slate-200"></div>
@@ -416,14 +442,18 @@
 
         <!-- TAB 3: Sell & License App -->
         <div id="sSec-license" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <h4 class="text-sm font-bold text-slate-900">How White-Label Multi-User Licensing Works</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Every affiliate marketer, YouTuber, or Telegram deal channel owner can sign in with their own Google account on this site and get an isolated cloud workspace + unique <code>?store=UID</code> link automatically—with zero extra hosting cost for you.
+            </p>
+          </div>
+
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold text-slate-900">White-Label SaaS Client Pitch (Fiverr / Upwork / LinkedIn)</h4>
+              <h4 class="text-sm font-bold text-slate-900">Fiverr / Upwork / LinkedIn Client Pitch</h4>
               <button onclick="copyTextEl('saasPitchBox')" class="text-xs font-bold text-blue-600 hover:underline">Copy Pitch</button>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Any client who signs in with Google gets their own isolated workspace and unique <code>?store=UID</code> storefront URL automatically. Use this pitch to sell custom storefronts:
-            </p>
             <textarea id="saasPitchBox" rows="4" readonly class="w-full p-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-700">I will launch your custom White-Label Affiliate & CPA Deals Storefront with your brand name, portrait photo, Amazon/EarnKaro/Hostinger/MaxBounty links, partner comparison table, and AI shopping assistant—hosted with zero monthly server fees.</textarea>
           </div>
 
@@ -439,7 +469,7 @@
     </div>
   </div>
 
-  <!-- Firebase Modular SDK (Connected to deal-scout---ai) -->
+  <!-- Firebase Modular SDK (Configured with your valid deal-scout---ai API Key) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -478,6 +508,7 @@
       storeName: "DealScout AI",
       curator: "Satyam AI",
       avatarUrl: "",
+      tagline: "Compare handpicked discounts across Amazon electronics, Hostinger web hosting, EarnKaro shopping cashback, and instant global partner offers—updated daily.",
       email: "support@dealscout.ai",
       amazonTag: "dealscout-21",
       earnkaroUrl: "https://earnkaro.com/",
@@ -493,6 +524,7 @@
         network: "Amazon",
         badge: "42% OFF",
         price: "₹3,490",
+        mrp: "₹5,990",
         rating: "4.6 ★ (12,400+)",
         img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
         type: "amazon",
@@ -505,6 +537,7 @@
         network: "Hostinger",
         badge: "75% OFF + Free Domain",
         price: "₹149/mo",
+        mrp: "₹599/mo",
         rating: "4.9 ★ Verified",
         img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
         type: "hostinger"
@@ -516,6 +549,7 @@
         network: "EarnKaro",
         badge: "Flat 15% Profit",
         price: "Direct Bank Payout",
+        mrp: "Extra Reward",
         rating: "4.8 ★ Partner",
         img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80",
         type: "earnkaro"
@@ -527,6 +561,7 @@
         network: "MaxBounty CPA",
         badge: "Free Signup Bonus",
         price: "$5 – $50 Rewards",
+        mrp: "Zero Cost",
         rating: "4.7 ★ Verified",
         img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
         type: "maxbounty"
@@ -538,6 +573,7 @@
         network: "Amazon",
         badge: "68% OFF",
         price: "₹1,199",
+        mrp: "₹3,999",
         rating: "4.5 ★ (48,000+)",
         img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
         type: "amazon",
@@ -550,6 +586,7 @@
         network: "Hostinger",
         badge: "60% OFF VPS",
         price: "₹499/mo",
+        mrp: "₹1,249/mo",
         rating: "4.9 ★ Developer Pick",
         img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
         type: "hostinger"
@@ -561,6 +598,7 @@
         network: "EarnKaro",
         badge: "Up to 18% Back",
         price: "Zero Min Order",
+        mrp: "Instant Track",
         rating: "4.7 ★ Top Saver",
         img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80",
         type: "earnkaro"
@@ -572,6 +610,7 @@
         network: "MaxBounty CPA",
         badge: "Instant Approval",
         price: "Free Access",
+        mrp: "Partner Bonus",
         rating: "4.8 ★ Global",
         img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80",
         type: "maxbounty"
@@ -620,6 +659,7 @@
       document.title = `${state.storeName} — Curated Deals Storefront`;
       document.getElementById("brandTitle").textContent = state.storeName;
       document.getElementById("brandCurator").textContent = `Curated by ${state.curator}`;
+      document.getElementById("brandTagline").textContent = state.tagline;
       document.getElementById("footerBrand").textContent = state.storeName;
       document.getElementById("footerEmail").textContent = state.email;
 
@@ -629,6 +669,8 @@
       } else {
         avatarBox.textContent = state.storeName.slice(0, 2).toUpperCase();
       }
+
+      document.getElementById("statTotalDeals").textContent = allItems().length;
 
       renderSpotlight();
       renderCards();
@@ -657,7 +699,10 @@
           <div>
             <span class="text-xs font-bold text-blue-600">${item.network} • ${item.badge}</span>
             <h3 class="font-bold text-base text-slate-900 leading-snug mt-0.5">${item.title}</h3>
-            <div class="text-sm font-extrabold text-slate-800 mt-1">${item.price}</div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-sm font-extrabold text-slate-900">${item.price}</span>
+              ${item.mrp ? `<span class="text-xs text-slate-400 line-through">${item.mrp}</span>` : ""}
+            </div>
           </div>
         </div>
         <a href="${getProductUrl(item)}" target="_blank" rel="noopener noreferrer"
@@ -704,7 +749,7 @@
           <div>
             <div class="relative h-44 bg-slate-100">
               <img src="${i.img}" alt="${i.title}" class="w-full h-full object-cover" />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white shadow-xs">${i.badge}</span>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white shadow-sm">${i.badge}</span>
               <span class="absolute top-3 right-3 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/95 text-slate-800 border border-slate-200">${i.network}</span>
             </div>
             <div class="p-4">
@@ -713,7 +758,10 @@
             </div>
           </div>
           <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-            <span class="font-extrabold text-sm text-slate-900">${i.price}</span>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">${i.price}</div>
+              ${i.mrp ? `<div class="text-[11px] text-slate-400 line-through">${i.mrp}</div>` : ""}
+            </div>
             <a href="${getProductUrl(i)}" target="_blank" rel="noopener noreferrer"
               class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
               Check Deal →
@@ -802,8 +850,8 @@
 
     window.switchAuthTab = (mode) => {
       authTabMode = mode;
-      document.getElementById("tabSignIn").className = mode === "signin" ? "py-2 rounded-lg bg-white text-slate-900 shadow-xs transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
-      document.getElementById("tabRegister").className = mode === "register" ? "py-2 rounded-lg bg-white text-slate-900 shadow-xs transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("tabSignIn").className = mode === "signin" ? "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("tabRegister").className = mode === "register" ? "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
       document.getElementById("loginSubmitBtn").textContent = mode === "signin" ? "Sign In to Seller Studio" : "Create Free Seller Account";
     };
 
@@ -869,6 +917,7 @@
       document.getElementById("inCurator").value = state.curator;
       document.getElementById("inAvatar").value = state.avatarUrl || "";
       document.getElementById("inEmail").value = state.email;
+      document.getElementById("inTagline").value = state.tagline;
       document.getElementById("inAmazon").value = state.amazonTag;
       document.getElementById("inEarnKaro").value = state.earnkaroUrl;
       document.getElementById("inHostinger").value = state.hostingerUrl;
@@ -890,8 +939,8 @@
       ["brand", "deals", "license"].forEach(s => {
         document.getElementById(`sSec-${s}`).classList.toggle("hidden", s !== sec);
         document.getElementById(`sTab-${s}`).className = s === sec
-          ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white"
-          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
+          ? "px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white"
+          : "px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
       });
     };
 
@@ -900,6 +949,7 @@
       state.curator = document.getElementById("inCurator").value.trim() || "Satyam AI";
       state.avatarUrl = document.getElementById("inAvatar").value.trim();
       state.email = document.getElementById("inEmail").value.trim() || "support@dealscout.ai";
+      state.tagline = document.getElementById("inTagline").value.trim() || DEFAULT_STATE.tagline;
       state.amazonTag = document.getElementById("inAmazon").value.trim() || "dealscout-21";
       state.earnkaroUrl = document.getElementById("inEarnKaro").value.trim() || "https://earnkaro.com/";
       state.hostingerUrl = document.getElementById("inHostinger").value.trim() || "https://www.hostinger.in/";
@@ -917,8 +967,8 @@
           fb.textContent = "✅ Saved & Synced to Firebase Cloud!";
           fb.className = "text-xs font-semibold text-emerald-600";
         } catch (err) {
-          fb.textContent = `⚠️ Cloud Error: ${err.message} (Publish Firestore Rules)`;
-          fb.className = "text-xs font-semibold text-rose-600";
+          fb.textContent = `⚠️ Saved locally (Cloud Rule Warning: ${err.message})`;
+          fb.className = "text-xs font-semibold text-amber-600";
         }
       } else {
         fb.textContent = "✅ Saved in Demo Mode!";
@@ -930,8 +980,11 @@
     window.publishCustomProduct = async () => {
       const title = document.getElementById("dTitle").value.trim();
       const category = document.getElementById("dCat").value;
-      const img = document.getElementById("dImg").value.trim() || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
+      const price = document.getElementById("dPrice").value.trim() || "Special Offer";
+      const mrp = document.getElementById("dMrp").value.trim();
       const badge = document.getElementById("dBadge").value.trim() || "Hot Deal";
+      const network = document.getElementById("dNetwork").value.trim() || "Featured";
+      const img = document.getElementById("dImg").value.trim() || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
       const customUrl = document.getElementById("dUrl").value.trim();
       if (!title || !customUrl) return alert("Please enter Deal Title and Affiliate URL.");
 
@@ -939,17 +992,21 @@
         id: "c_" + Date.now(),
         title,
         category,
-        network: "Featured",
+        network,
         badge,
-        price: "Special Offer",
+        price,
+        mrp,
         rating: "5.0 ★ Verified",
         img,
         customUrl
       });
 
       document.getElementById("dTitle").value = "";
-      document.getElementById("dImg").value = "";
+      document.getElementById("dPrice").value = "";
+      document.getElementById("dMrp").value = "";
       document.getElementById("dBadge").value = "";
+      document.getElementById("dNetwork").value = "";
+      document.getElementById("dImg").value = "";
       document.getElementById("dUrl").value = "";
 
       await saveSellerWorkspace();
@@ -970,7 +1027,10 @@
       }
       box.innerHTML = customProducts.map(item => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-          <span class="font-bold text-slate-800">${item.title} (${item.badge})</span>
+          <div>
+            <span class="font-bold text-slate-800">${item.title}</span>
+            <span class="ml-2 px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-semibold">${item.badge}</span>
+          </div>
           <button onclick="deleteCustomProduct('${item.id}')" class="text-rose-600 font-semibold hover:underline">Delete</button>
         </div>
       `).join("");
