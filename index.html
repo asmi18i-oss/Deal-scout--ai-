@@ -1,170 +1,131 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DealScout AI — Smart Affiliate & CPA Deals Hub</title>
+  <title>DealScout AI — Curated Affiliate & CPA Deals Storefront</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-          colors: {
-            obsidian: '#060913',
-            carddark: '#0D1326',
-            accentcyan: '#06B6D4',
-            accentindigo: '#6366F1',
-            accentemerald: '#10B981'
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #060913;
-      color: #F8FAFC;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15), transparent 36%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.13), transparent 36%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.09), transparent 42%);
-    }
-    .glass-panel {
-      background: rgba(13, 19, 38, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
     }
     .deal-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .deal-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(6, 182, 212, 0.45);
-      box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.24);
+      transform: translateY(-4px);
+      border-color: #93C5FD;
+      box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.15);
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #34D399 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #060913; }
-    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Top Live Ticker -->
-  <div class="bg-gradient-to-r from-indigo-600/25 via-cyan-600/25 to-emerald-600/25 border-b border-white/10 text-xs py-2 px-4 text-center text-slate-200">
-    <span class="inline-flex items-center gap-2 font-medium">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-      <span>LIVE CLOUD STOREFRONT — Verified Daily Discounts Across Amazon, Hostinger, EarnKaro & Partner CPA Offers</span>
-    </span>
+  <!-- Top Blue Ticker Bar -->
+  <div class="bg-blue-600 text-white text-xs py-2 px-4 text-center font-medium">
+    ⚡ Verified Daily Deals, Hosting Discounts & Partner Cashback — Direct Official Links at Zero Extra Cost
   </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+  <!-- White Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-emerald-400 p-[1px] shadow-lg shadow-cyan-500/20 overflow-hidden">
-          <div id="brandAvatarBox" class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center font-extrabold text-lg text-white overflow-hidden">
-            ⚡
-          </div>
+      <a href="#" class="flex items-center gap-3">
+        <div id="brandAvatarBox" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm overflow-hidden shrink-0">
+          DS
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span id="brandTitle" class="font-extrabold text-lg tracking-tight text-white">DealScout AI</span>
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Verified</span>
+            <span id="brandTitle" class="font-extrabold text-lg text-slate-900 tracking-tight">DealScout AI</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200">Verified</span>
           </div>
-          <p id="brandCurator" class="text-[11px] text-slate-400">Curated by Satyam AI</p>
+          <p id="brandCurator" class="text-xs text-slate-500">Curated by Satyam AI</p>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#deals-section" class="hover:text-cyan-400 transition">Top Deals</a>
-        <a href="#compare-section" class="hover:text-cyan-400 transition">Compare</a>
-        <a href="#dealbot-section" class="hover:text-cyan-400 transition">DealBot AI</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#deals-section" class="hover:text-blue-600 transition">Top Deals</a>
+        <a href="#compare-section" class="hover:text-blue-600 transition">Compare Partners</a>
+        <a href="#dealbot-section" class="hover:text-blue-600 transition">DealBot AI</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="scrollToBot()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-300 transition flex items-center gap-1.5">
+        <button onclick="scrollToBot()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
           <span>🤖</span><span class="hidden sm:inline">Ask DealBot</span>
         </button>
-        <button id="authActionBtn" onclick="handleHeaderStudioClick()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-indigo-500/25 transition flex items-center gap-1.5">
-          <span>🔐</span><span id="authActionLabel">Seller Login / Studio</span>
+        <button id="headerStudioBtn" onclick="openPortalOrStudio()"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+          <span id="headerStudioLabel">Seller Login / Register</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero + Auto-Rotating Spotlight -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
-    <div class="grid lg:grid-cols-12 gap-8 items-center">
+  <!-- Clean White & Soft Blue Hero Section -->
+  <section class="bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-center">
       <!-- Left Copy -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-semibold">
-          <span>🔥 AI-Powered Affiliate & CPA Savings Engine</span>
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+          <span>Smart Affiliate, Cloud Hosting & Cashback Deals Engine</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-          Unlock <span class="gradient-text">Verified Daily Deals</span> & Exclusive Partner Rewards
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Discover <span class="text-blue-600">Verified Daily Deals</span> & Exclusive Partner Rewards
         </h1>
-        <p id="brandTagline" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Discover handpicked discounts on cloud hosting, trending tech, daily shopping cashback, and high-value global partner offers—all verified in one fast storefront.
+        <p id="brandTagline" class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Compare handpicked discounts across Amazon electronics, Hostinger web hosting, EarnKaro shopping cashback, and instant global partner offers—updated daily.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#deals-section" class="px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:opacity-95 text-white shadow-xl shadow-cyan-500/20 transition">
+          <a href="#deals-section" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
             Explore Live Deals ↓
           </a>
-          <button onclick="scrollToBot()" class="px-5 py-3.5 rounded-xl font-semibold text-sm glass-panel hover:border-cyan-400/40 text-slate-200 transition">
-            Find Best Deal with AI ✨
+          <button onclick="scrollToBot()" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm transition">
+            Ask DealBot Assistant ✨
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-lg">
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 max-w-md">
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-white">Up to 75%</div>
-            <div class="text-xs text-slate-400">Partner Discounts</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-slate-900">Up to 75%</div>
+            <div class="text-xs text-slate-500">Partner Discounts</div>
           </div>
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">100% Free</div>
-            <div class="text-xs text-slate-400">Direct Official Links</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-blue-600">100% Free</div>
+            <div class="text-xs text-slate-500">Official Store Links</div>
           </div>
           <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">24/7 Live</div>
-            <div class="text-xs text-slate-400">Cloud-Synced Offers</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">24/7 Live</div>
+            <div class="text-xs text-slate-500">Auto-Synced Deals</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Auto-Rotating Flash Spotlight -->
+      <!-- Right Deal of the Hour Spotlight -->
       <div class="lg:col-span-5">
-        <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-cyan-500/25 shadow-2xl shadow-indigo-950/50">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-md">
           <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              ⚡ Flash Spotlight
-            </span>
-            <span id="spotlightTimer" class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-500/20">
-              Ends in 04:59:42
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">🔥 Flash Deal Spotlight</span>
+            <span id="spotlightTimer" class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+              04:59:42
             </span>
           </div>
 
-          <div id="spotlightContent" class="space-y-4 min-h-[210px] flex flex-col justify-between transition-opacity duration-300">
+          <div id="spotlightCard" class="space-y-4">
             <!-- Populated by JS -->
           </div>
 
-          <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mt-5 pt-3 border-t border-slate-100">
             <div id="spotlightDots" class="flex items-center gap-1.5"></div>
-            <div class="flex items-center gap-2">
-              <button onclick="prevSpotlight()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs flex items-center justify-center">◀</button>
-              <button onclick="nextSpotlight()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs flex items-center justify-center">▶</button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeSpotlight(-1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">◀</button>
+              <button onclick="changeSpotlight(1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">▶</button>
             </div>
           </div>
         </div>
@@ -172,52 +133,50 @@
     </div>
   </section>
 
-  <!-- Filter & Search Bar + Deals Grid -->
-  <main id="deals-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+  <!-- Filter Bar & Deals Grid -->
+  <main id="deals-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-      <!-- Category Pills -->
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-        <button data-cat="All" onclick="setCategory('All')" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 whitespace-nowrap transition">All Deals</button>
-        <button data-cat="Hosting" onclick="setCategory('Hosting')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white whitespace-nowrap transition">Cloud & Hosting</button>
-        <button data-cat="Electronics" onclick="setCategory('Electronics')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white whitespace-nowrap transition">Tech & Gadgets</button>
-        <button data-cat="Cashback" onclick="setCategory('Cashback')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white whitespace-nowrap transition">Cashback & Fashion</button>
-        <button data-cat="CPA" onclick="setCategory('CPA')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white whitespace-nowrap transition">CPA & Rewards</button>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-cat="All" onclick="filterCategory('All')" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white whitespace-nowrap transition">All Deals</button>
+        <button data-cat="Electronics" onclick="filterCategory('Electronics')" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">Electronics & Audio</button>
+        <button data-cat="Hosting" onclick="filterCategory('Hosting')" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">Cloud & Hosting</button>
+        <button data-cat="Cashback" onclick="filterCategory('Cashback')" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">EarnKaro Cashback</button>
+        <button data-cat="CPA" onclick="filterCategory('CPA')" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap transition">CPA & Free Rewards</button>
       </div>
 
-      <!-- Search Input -->
       <div class="relative w-full md:w-72">
-        <input id="searchInput" type="text" oninput="renderDeals()" placeholder="Search hosting, earbuds, rewards..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-carddark border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
-        <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm">🔍</span>
+        <input id="searchBox" type="text" oninput="renderCards()" placeholder="Search headphones, hosting, cashback..."
+          class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600" />
+        <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
       </div>
     </div>
 
-    <!-- Deals Grid -->
-    <div id="dealsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated dynamically -->
+    <!-- Product Cards Grid -->
+    <div id="cardsContainer" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
     </div>
   </main>
 
-  <!-- Quick Partner Comparison Table -->
-  <section id="compare-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-    <div class="mb-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Top Partner Network Comparison</h2>
-      <p class="text-sm text-slate-400 mt-1">Compare our highest-converting verified programs before claiming your offer.</p>
+  <!-- Partner Savings Comparison Table -->
+  <section id="compare-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="mb-5">
+      <h2 class="text-2xl font-extrabold text-slate-900">Partner Savings & Commission Comparison</h2>
+      <p class="text-sm text-slate-500 mt-1">Compare our verified partner networks before activating your offer.</p>
     </div>
 
-    <div class="glass-panel rounded-2xl overflow-hidden border border-white/10">
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-white/10 bg-white/[0.03] text-slate-300 text-xs uppercase tracking-wider">
-              <th class="py-4 px-5">Partner / Offer</th>
-              <th class="py-4 px-5">Best For</th>
-              <th class="py-4 px-5">Headline Benefit</th>
-              <th class="py-4 px-5">Activation</th>
-              <th class="py-4 px-5 text-right">Direct Link</th>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+            <tr>
+              <th class="py-3.5 px-5">Partner Platform</th>
+              <th class="py-3.5 px-5">Best For</th>
+              <th class="py-3.5 px-5">Headline Benefit</th>
+              <th class="py-3.5 px-5">Activation</th>
+              <th class="py-3.5 px-5 text-right">Direct Link</th>
             </tr>
           </thead>
-          <tbody id="comparisonBody" class="divide-y divide-white/10 text-slate-200">
+          <tbody id="compareTableBody" class="divide-y divide-slate-200">
             <!-- Populated by JS -->
           </tbody>
         </table>
@@ -225,279 +184,262 @@
     </div>
   </section>
 
-  <!-- DealBot AI Interactive Assistant -->
+  <!-- DealBot AI Assistant -->
   <section id="dealbot-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-indigo-500/25">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-2xl shadow-lg">🤖</div>
+          <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-sm">🤖</div>
           <div>
-            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-              DealBot AI Concierge
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Online</span>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              DealBot AI Shopping Assistant
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Online</span>
             </h2>
-            <p class="text-xs text-slate-400">Ask for the best hosting deal, gadget discount, cashback offer, or free reward.</p>
+            <p class="text-xs text-slate-500">Ask for wireless headphones, web hosting, EarnKaro cashback, or free CPA rewards.</p>
           </div>
         </div>
-        <button id="voiceToggleBtn" onclick="toggleVoiceReadout()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
+        <button id="voiceBtn" onclick="toggleVoice()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
           🔊 Voice Reply: OFF
         </button>
       </div>
 
-      <!-- Chat Messages -->
-      <div id="chatBox" class="h-64 overflow-y-auto py-4 space-y-3 pr-1">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-sm shrink-0">🤖</div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-200 max-w-2xl">
-            Welcome! Tell me what you're shopping for—like <strong>web hosting</strong>, <strong>wireless earbuds</strong>, <strong>cashback deals</strong>, or <strong>instant CPA rewards</strong>—and I'll pull up the top verified offer right away.
-          </div>
+      <div id="botMessages" class="h-56 overflow-y-auto py-4 space-y-3 text-sm">
+        <div class="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-xl">
+          Hi! Tell me what you're looking for—such as <strong>wireless headphones</strong>, <strong>Hostinger web hosting</strong>, <strong>EarnKaro cashback</strong>, or <strong>free gift rewards</strong>—and I'll share the best verified deal link.
         </div>
       </div>
 
-      <!-- Quick Prompts -->
-      <div class="flex flex-wrap gap-2 py-3 border-t border-white/10">
-        <button onclick="askQuick('Best hosting discount right now?')" class="px-3 py-1.5 rounded-lg text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 transition">🌐 Best Hosting Deal</button>
-        <button onclick="askQuick('Top tech & earbuds under budget?')" class="px-3 py-1.5 rounded-lg text-xs bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/25 transition">🎧 Tech & Gadgets</button>
-        <button onclick="askQuick('How do I get extra cashback on shopping?')" class="px-3 py-1.5 rounded-lg text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 transition">💸 Extra Cashback</button>
-        <button onclick="askQuick('Show free CPA rewards & gift cards')" class="px-3 py-1.5 rounded-lg text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 transition">🎁 CPA Rewards</button>
+      <!-- Quick Prompt Chips -->
+      <div class="flex flex-wrap gap-2 py-3 border-t border-slate-100">
+        <button onclick="quickAsk('Best wireless headphones deal?')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-700">🎧 Wireless Headphones</button>
+        <button onclick="quickAsk('Best Hostinger discount right now?')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-700">🌐 Web Hosting Offer</button>
+        <button onclick="quickAsk('Extra cashback on online shopping')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700">💸 EarnKaro Cashback</button>
+        <button onclick="quickAsk('Show free CPA rewards')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-800">🎁 Free CPA Rewards</button>
       </div>
 
-      <!-- Chat Input -->
-      <form onsubmit="handleChatSubmit(event)" class="flex gap-2 mt-2">
-        <input id="chatInput" type="text" placeholder="Ask DealBot AI for a deal recommendation..."
-          class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
-        <button type="submit" class="px-5 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white transition">
-          Send
-        </button>
+      <form onsubmit="sendBotQuery(event)" class="flex gap-2 pt-2">
+        <input id="botInput" type="text" placeholder="Ask DealBot AI for a product or offer..."
+          class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">Send</button>
       </form>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-obsidian/90 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+  <!-- White Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <div>
-        <span id="footerBrand" class="font-bold text-slate-200">DealScout AI</span> — Affiliate Disclosure: Some links on this storefront are partner links; we may earn a commission at zero extra cost to you.
+        <strong id="footerBrand" class="text-slate-800">DealScout AI</strong> — Affiliate Disclosure: Some links on this storefront are partner links; we may earn a commission at zero extra cost to you.
       </div>
       <div class="flex items-center gap-4">
         <span id="footerEmail">support@dealscout.ai</span>
-        <button onclick="openAuthOrStudio()" class="text-cyan-400 hover:underline font-semibold">Seller Portal</button>
+        <button onclick="openPortalOrStudio()" class="text-blue-600 font-semibold hover:underline">Seller Portal</button>
       </div>
     </div>
   </footer>
 
-  <!-- FIREBASE AUTH MODAL (Gmail / Google + Email/Password) -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel w-full max-w-md rounded-2xl border border-white/15 shadow-2xl p-6 sm:p-8 relative">
-      <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+  <!-- EXACT ORIGINAL WHITE LOGIN MODAL (Seller Portal & Multi-User Login) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-6 sm:p-7 relative">
+      <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
 
-      <div class="text-center mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg">⚡</div>
-        <h3 class="text-xl font-extrabold text-white">Seller Portal & Multi-User Login</h3>
-        <p class="text-xs text-slate-400 mt-1">Connected to Firebase Cloud (<code class="text-cyan-300">deal-scout---ai</code>)</p>
+      <h3 class="text-xl font-extrabold text-slate-900">Seller Portal & Multi-User Login</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Connected to Firebase Cloud ( <span class="font-mono text-slate-700">deal-scout---ai</span> )</p>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5 text-xs font-bold">
+        <button id="tabSignIn" onclick="switchAuthTab('signin')" class="py-2 rounded-lg bg-white text-slate-900 shadow-xs transition">Seller Sign In</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Create Account</button>
       </div>
 
-      <!-- Google Sign-In Button -->
-      <button onclick="signInWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 shadow-lg transition mb-4">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
+      <form onsubmit="submitEmailLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+          <input id="loginEmail" type="email" required placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+          <input id="loginPassword" type="password" required minlength="6" placeholder="Minimum 6 characters"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600" />
+        </div>
+
+        <div id="authErrorMsg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700"></div>
+
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+          Sign In to Seller Studio
+        </button>
+      </form>
+
+      <div class="relative flex py-4 items-center">
+        <div class="flex-grow border-t border-slate-200"></div>
+        <span class="flex-shrink mx-3 text-xs font-semibold text-slate-400">OR</span>
+        <div class="flex-grow border-t border-slate-200"></div>
+      </div>
+
+      <button onclick="loginWithGoogle()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2.5 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
           <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
           <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
         </svg>
-        <span>Continue with Google / Gmail</span>
+        <span>Continue with Google Account</span>
       </button>
 
-      <div class="relative flex py-2 items-center mb-4">
-        <div class="flex-grow border-t border-white/10"></div>
-        <span class="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-slate-400">or with email</span>
-        <div class="flex-grow border-t border-white/10"></div>
+      <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+        <span class="text-slate-400">Testing before enabling Auth?</span>
+        <button onclick="openDemoStudio()" class="text-blue-600 font-semibold hover:underline">Open Demo Mode →</button>
       </div>
-
-      <!-- Sign In / Register Mode Switch -->
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-obsidian border border-white/10 mb-4 text-xs font-bold">
-        <button id="modeSignInBtn" onclick="setAuthMode('signin')" class="py-2 rounded-lg bg-cyan-500 text-slate-950 transition">Seller Sign In</button>
-        <button id="modeRegisterBtn" onclick="setAuthMode('register')" class="py-2 rounded-lg text-slate-300 hover:text-white transition">Create Account</button>
-      </div>
-
-      <form onsubmit="handleEmailAuth(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-          <input id="authEmail" type="email" required placeholder="you@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-          <input id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-
-        <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300"></div>
-
-        <button id="emailAuthSubmitBtn" type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg transition">
-          Sign In to Seller Studio
-        </button>
-      </form>
     </div>
   </div>
 
-  <!-- CLOUD SELLER STUDIO MODAL -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel w-full max-w-3xl rounded-2xl border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <!-- Header -->
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+  <!-- WHITE SELLER STUDIO MODAL -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div class="flex items-center gap-3">
-          <img id="studioUserPhoto" src="" alt="" class="w-9 h-9 rounded-full border border-cyan-400/50 hidden object-cover" />
+          <img id="studioUserPhoto" src="" alt="" class="w-9 h-9 rounded-full border border-blue-300 hidden object-cover" />
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">Seller Studio — Cloud Workspace</h3>
-            <p id="studioUserEmail" class="text-xs text-cyan-300">Signed in</p>
+            <h3 class="text-lg font-extrabold text-slate-900">Seller Studio — Cloud Workspace</h3>
+            <p id="studioSubtitle" class="text-xs text-blue-600 font-medium">Cloud Synced</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="logoutSeller()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">Logout</button>
-          <button onclick="closeStudioModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">✕</button>
+          <button onclick="signOutSeller()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100">Logout</button>
+          <button onclick="closeStudioModal()" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold">✕</button>
         </div>
       </div>
 
-      <!-- Studio Body -->
-      <div class="flex-1 overflow-y-auto p-6 space-y-6">
-        <!-- Public White-Label Storefront Link Banner -->
-        <div class="p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-emerald-500/10 border border-cyan-500/30 space-y-2">
+      <!-- Scrollable Studio Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Public Storefront Link Box -->
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-cyan-300">🔗 Your Live Public White-Label Storefront URL (No Login Required for Visitors):</span>
+            <span class="text-xs font-bold text-blue-900">🔗 Your Unique Public Storefront URL (?store=UID):</span>
             <div class="flex items-center gap-2">
-              <button onclick="copyWhiteLabelLink()" class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950">Copy URL</button>
-              <a id="previewStoreLink" href="#" target="_blank" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white">Open ↗</a>
+              <button onclick="copyPublicStoreUrl()" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">Copy Link</button>
+              <a id="openPublicStoreLink" href="#" target="_blank" class="px-3 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 text-xs font-bold hover:bg-blue-100">Preview ↗</a>
             </div>
           </div>
-          <input id="generatedShareUrl" type="text" readonly class="w-full px-3 py-2 rounded-lg bg-obsidian text-xs text-slate-200 font-mono border border-white/10" />
+          <input id="publicStoreUrlInput" type="text" readonly class="w-full px-3 py-2 rounded-lg bg-white border border-blue-200 text-xs font-mono text-slate-700" />
         </div>
 
-        <!-- Tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-          <button onclick="switchStudioTab('links')" id="tabBtn-links" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">1. Brand & Affiliate Links</button>
-          <button onclick="switchStudioTab('adddeal')" id="tabBtn-adddeal" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300">2. Manage Custom Deals</button>
-          <button onclick="switchStudioTab('social')" id="tabBtn-social" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300">3. Social Auto-Captions</button>
-          <button onclick="switchStudioTab('saas')" id="tabBtn-saas" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300">4. Sell White-Label SaaS</button>
+        <!-- Studio Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button onclick="switchStudioSection('brand')" id="sTab-brand" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Brand, Name & Link Manager</button>
+          <button onclick="switchStudioSection('deals')" id="sTab-deals" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Add & Manage Deals</button>
+          <button onclick="switchStudioSection('license')" id="sTab-license" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Sell & License App</button>
         </div>
 
-        <!-- TAB 1: Brand & Affiliate Links -->
-        <div id="studioTab-links" class="space-y-4">
+        <!-- TAB 1: Brand, Name & Link Manager -->
+        <div id="sSec-brand" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Storefront Brand Name</label>
-              <input id="cfgStoreName" type="text" placeholder="DealScout AI" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Brand / Storefront Name</label>
+              <input id="inStoreName" type="text" placeholder="DealScout AI" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Curator / Owner Name</label>
-              <input id="cfgCurator" type="text" placeholder="Satyam AI" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Curator / Seller Name</label>
+              <input id="inCurator" type="text" placeholder="Satyam AI / Nafish Reyaz" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Brand Logo / Portrait Photo URL (Optional)</label>
-              <input id="cfgAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Portrait / Logo Photo URL</label>
+              <input id="inAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Support Email</label>
-              <input id="cfgEmail" type="email" placeholder="support@dealscout.ai" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Support Email</label>
+              <input id="inEmail" type="email" placeholder="support@dealscout.ai" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Amazon Associates Tag (e.g. satyamai-21)</label>
-              <input id="cfgAmazonTag" type="text" placeholder="yourtag-21" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Amazon Associates Tag</label>
+              <input id="inAmazon" type="text" placeholder="yourtag-21" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Hostinger Affiliate Link</label>
-              <input id="cfgHostinger" type="url" placeholder="https://www.hostinger.in/?REFERRALCODE=..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">EarnKaro Affiliate Link</label>
+              <input id="inEarnKaro" type="url" placeholder="https://topdeal.app.link/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">EarnKaro Affiliate / Profit Link</label>
-              <input id="cfgEarnKaro" type="url" placeholder="https://topdeal.app.link/..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hostinger Affiliate Link</label>
+              <input id="inHostinger" type="url" placeholder="https://www.hostinger.in/?REFERRALCODE=..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">MaxBounty / CPA Offer Link</label>
-              <input id="cfgMaxBounty" type="url" placeholder="https://afflat3d2.com/lnk.asp?..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">MaxBounty / CPA Link</label>
+              <input id="inMaxBounty" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button id="saveCloudBtn" onclick="saveWorkspaceToCloud()" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 shadow-lg transition">
-              ☁️ Save & Sync to Firebase Cloud
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="saveSellerWorkspace()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+              Save & Sync
             </button>
-            <span id="saveStatusMsg" class="text-xs font-semibold text-emerald-400"></span>
+            <span id="saveFeedback" class="text-xs font-semibold text-emerald-600"></span>
           </div>
         </div>
 
-        <!-- TAB 2: Manage Custom Deals -->
-        <div id="studioTab-adddeal" class="hidden space-y-4">
+        <!-- TAB 2: Add & Manage Deals -->
+        <div id="sSec-deals" class="hidden space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Deal Title</label>
-              <input id="newTitle" type="text" placeholder="e.g. boAt Airdopes 141 ANC" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product / Deal Title</label>
+              <input id="dTitle" type="text" placeholder="Sony WH-CH520 Wireless Headphones" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
-              <select id="newCat" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
-                <option value="Electronics">Tech & Gadgets</option>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+              <select id="dCat" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Electronics">Electronics & Audio</option>
                 <option value="Hosting">Cloud & Hosting</option>
-                <option value="Cashback">Cashback & Fashion</option>
-                <option value="CPA">CPA & Rewards</option>
+                <option value="Cashback">EarnKaro Cashback</option>
+                <option value="CPA">CPA & Free Rewards</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Discount / Reward Badge</label>
-              <input id="newBadge" type="text" placeholder="e.g. 68% OFF" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product Image URL (Optional)</label>
+              <input id="dImg" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Partner Network Label</label>
-              <input id="newNetwork" type="text" placeholder="e.g. Amazon / EarnKaro" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Discount Badge</label>
+              <input id="dBadge" type="text" placeholder="45% OFF" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Direct Affiliate / CPA URL</label>
-              <input id="newUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Affiliate / Product Link</label>
+              <input id="dUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
-          <button onclick="addCustomDealToCloud()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-indigo-500 hover:bg-indigo-400 text-white">
-            + Publish Deal to Cloud Storefront
+          <button onclick="publishCustomProduct()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">
+            + Add Deal Card
           </button>
 
-          <div id="customDealsList" class="space-y-2 pt-3 border-t border-white/10"></div>
+          <div id="customDealsList" class="space-y-2 pt-3 border-t border-slate-200"></div>
         </div>
 
-        <!-- TAB 3: Social Auto-Captions -->
-        <div id="studioTab-social" class="hidden space-y-4">
-          <p class="text-xs text-slate-300">Copy these ready-made posts with your live <code class="text-cyan-300">?store=UID</code> URL already inserted:</p>
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-cyan-300">📘 Facebook Page / Reels Caption</span>
-                <button onclick="copyCaption('fbCaption')" class="text-xs text-cyan-400 hover:underline">Copy</button>
-              </div>
-              <textarea id="fbCaption" rows="3" readonly class="w-full bg-transparent text-xs text-slate-300 resize-none focus:outline-none"></textarea>
+        <!-- TAB 3: Sell & License App -->
+        <div id="sSec-license" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">White-Label SaaS Client Pitch (Fiverr / Upwork / LinkedIn)</h4>
+              <button onclick="copyTextEl('saasPitchBox')" class="text-xs font-bold text-blue-600 hover:underline">Copy Pitch</button>
             </div>
-            <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-pink-300">📸 Instagram Bio / Auto-DM Reply</span>
-                <button onclick="copyCaption('igCaption')" class="text-xs text-pink-400 hover:underline">Copy</button>
-              </div>
-              <textarea id="igCaption" rows="3" readonly class="w-full bg-transparent text-xs text-slate-300 resize-none focus:outline-none"></textarea>
-            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Any client who signs in with Google gets their own isolated workspace and unique <code>?store=UID</code> storefront URL automatically. Use this pitch to sell custom storefronts:
+            </p>
+            <textarea id="saasPitchBox" rows="4" readonly class="w-full p-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-700">I will launch your custom White-Label Affiliate & CPA Deals Storefront with your brand name, portrait photo, Amazon/EarnKaro/Hostinger/MaxBounty links, partner comparison table, and AI shopping assistant—hosted with zero monthly server fees.</textarea>
           </div>
-        </div>
 
-        <!-- TAB 4: SaaS Licensing Pitch -->
-        <div id="studioTab-saas" class="hidden space-y-3">
-          <div class="p-4 rounded-xl bg-obsidian border border-emerald-500/30 space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-emerald-300">💼 Fiverr / Upwork / LinkedIn Client Pitch</span>
-              <button onclick="copyCaption('saasPitch')" class="text-xs text-emerald-400 hover:underline">Copy Pitch</button>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">Social Media Bio / Post Caption (With Your Store Link)</h4>
+              <button onclick="copyTextEl('socialCaptionBox')" class="text-xs font-bold text-blue-600 hover:underline">Copy Caption</button>
             </div>
-            <textarea id="saasPitch" rows="5" readonly class="w-full bg-transparent text-xs text-slate-300 resize-none focus:outline-none">I will launch your custom White-Label Affiliate & CPA Deals Storefront with your brand name, portrait/logo, Amazon/Hostinger/EarnKaro/MaxBounty affiliate links, auto-rotating flash deals, comparison table, and an AI DealBot assistant—hosted with zero monthly server fees. Sign up with Google in 10 seconds and start sharing your custom storefront link today!</textarea>
+            <textarea id="socialCaptionBox" rows="3" readonly class="w-full p-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-700"></textarea>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Firebase Modular SDK -->
+  <!-- Firebase Modular SDK (Connected to deal-scout---ai) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -530,307 +472,272 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const googleProvider = new GoogleAuthProvider();
+    const provider = new GoogleAuthProvider();
 
-    const DEFAULT_CONFIG = {
+    const DEFAULT_STATE = {
       storeName: "DealScout AI",
       curator: "Satyam AI",
       avatarUrl: "",
-      tagline: "Discover handpicked discounts on cloud hosting, trending tech, daily shopping cashback, and high-value global partner offers—all verified in one fast storefront.",
+      email: "support@dealscout.ai",
       amazonTag: "dealscout-21",
-      hostingerUrl: "https://www.hostinger.in/",
       earnkaroUrl: "https://earnkaro.com/",
-      maxbountyUrl: "https://www.maxbounty.com/",
-      email: "support@dealscout.ai"
+      hostingerUrl: "https://www.hostinger.in/",
+      maxbountyUrl: "https://www.maxbounty.com/"
     };
 
-    const DEFAULT_DEALS = [
+    const BASE_PRODUCTS = [
       {
-        id: "d1",
-        title: "Hostinger Premium Cloud & WordPress Hosting",
+        id: "p1",
+        title: "Sony WH-CH520 Wireless Bluetooth Headphones with Mic",
+        category: "Electronics",
+        network: "Amazon",
+        badge: "42% OFF",
+        price: "₹3,490",
+        rating: "4.6 ★ (12,400+)",
+        img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+        type: "amazon",
+        query: "wireless+headphones+sony"
+      },
+      {
+        id: "p2",
+        title: "Hostinger Premium Cloud & WordPress Web Hosting",
         category: "Hosting",
         network: "Hostinger",
         badge: "75% OFF + Free Domain",
-        priceText: "₹149/mo + 3 Months Free",
-        rating: "4.9 ★",
-        desc: "NVMe SSD storage, free SSL, weekly backups & AI website builder.",
-        icon: "🌐",
+        price: "₹149/mo",
+        rating: "4.9 ★ Verified",
+        img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
         type: "hostinger"
       },
       {
-        id: "d2",
-        title: "Amazon Mega Electronics & ANC Earbuds Sale",
-        category: "Electronics",
-        network: "Amazon",
-        badge: "Up to 65% OFF",
-        priceText: "Starting ₹999",
-        rating: "4.7 ★",
-        desc: "Top-rated wireless earbuds, smartwatches & fast chargers with Prime delivery.",
-        icon: "🎧",
-        type: "amazon",
-        amazonQuery: "wireless+anc+earbuds+best+seller"
-      },
-      {
-        id: "d3",
-        title: "EarnKaro Super Cashback Fashion & Lifestyle Deals",
+        id: "p3",
+        title: "EarnKaro Fashion, Myntra & Ajio Extra Cashback Deals",
         category: "Cashback",
         network: "EarnKaro",
-        badge: "Flat 12% Extra Profit",
-        priceText: "Instant Bank Transfer",
-        rating: "4.8 ★",
-        desc: "Shop Myntra, Ajio, Flipkart & Mamaearth deals with verified extra cashback.",
-        icon: "💸",
+        badge: "Flat 15% Profit",
+        price: "Direct Bank Payout",
+        rating: "4.8 ★ Partner",
+        img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80",
         type: "earnkaro"
       },
       {
-        id: "d4",
-        title: "Global Rewards & Free Gift Card Survey Vault",
+        id: "p4",
+        title: "Global Rewards & Instant Free Gift Card Partner Offers",
         category: "CPA",
         network: "MaxBounty CPA",
         badge: "Free Signup Bonus",
-        priceText: "$5 – $50 Rewards",
-        rating: "4.6 ★",
-        desc: "Complete quick verified partner offers & unlock instant digital gift vouchers.",
-        icon: "🎁",
+        price: "$5 – $50 Rewards",
+        rating: "4.7 ★ Verified",
+        img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
         type: "maxbounty"
       },
       {
-        id: "d5",
-        title: "Hostinger VPS High-Speed AI & Python Server",
+        id: "p5",
+        title: "Noise Pulse 2 Max AMOLED Display Smart Watch",
+        category: "Electronics",
+        network: "Amazon",
+        badge: "68% OFF",
+        price: "₹1,199",
+        rating: "4.5 ★ (48,000+)",
+        img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+        type: "amazon",
+        query: "amoled+smartwatch+bluetooth+calling"
+      },
+      {
+        id: "p6",
+        title: "Hostinger KVM VPS High-Speed Python & AI Server",
         category: "Hosting",
         network: "Hostinger",
-        badge: "60% OFF KVM VPS",
-        priceText: "₹499/mo Dedicated",
-        rating: "4.9 ★",
-        desc: "Full root access, AMD EPYC processors & 1Gbps network for bots and apps.",
-        icon: "⚡",
+        badge: "60% OFF VPS",
+        price: "₹499/mo",
+        rating: "4.9 ★ Developer Pick",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
         type: "hostinger"
       },
       {
-        id: "d6",
-        title: "Amazon Smart Home LED & Desk Setup Essentials",
-        category: "Electronics",
-        network: "Amazon",
-        badge: "55% OFF Today",
-        priceText: "From ₹449",
-        rating: "4.6 ★",
-        desc: "RGB ambient lamps, laptop stands, mechanical keyboards & creator gear.",
-        icon: "🖥️",
-        type: "amazon",
-        amazonQuery: "desk+setup+rgb+lamp+laptop+stand"
-      },
-      {
-        id: "d7",
-        title: "EarnKaro Grocery, Beauty & Daily Essentials Saver",
+        id: "p7",
+        title: "EarnKaro Beauty, Grocery & Daily Essentials Cashback",
         category: "Cashback",
         network: "EarnKaro",
-        badge: "Up to 18% Cashback",
-        priceText: "Zero Minimum Order",
-        rating: "4.7 ★",
-        desc: "Extra affiliate rewards on everyday household and personal care orders.",
-        icon: "🛍️",
+        badge: "Up to 18% Back",
+        price: "Zero Min Order",
+        rating: "4.7 ★ Top Saver",
+        img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80",
         type: "earnkaro"
       },
       {
-        id: "d8",
-        title: "Exclusive FinTech & Free Trial App Rewards",
+        id: "p8",
+        title: "Zero-Cost FinTech & Free Trial App Rewards Vault",
         category: "CPA",
         network: "MaxBounty CPA",
         badge: "Instant Approval",
-        priceText: "Free Access",
-        rating: "4.8 ★",
-        desc: "Try top-rated finance & productivity tools with zero upfront cost.",
-        icon: "🚀",
+        price: "Free Access",
+        rating: "4.8 ★ Global",
+        img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80",
         type: "maxbounty"
       }
     ];
 
-    let appConfig = { ...DEFAULT_CONFIG };
-    let customDeals = [];
+    let state = { ...DEFAULT_STATE };
+    let customProducts = [];
     let currentUser = null;
-    let authMode = "signin";
-    let activeCategory = "All";
-    let spotlightIndex = 0;
-    let voiceEnabled = false;
+    let isDemoMode = false;
+    let authTabMode = "signin";
+    let selectedCat = "All";
+    let spotIdx = 0;
+    let voiceReply = false;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const publicStoreUid = urlParams.get("store");
+    const params = new URLSearchParams(window.location.search);
+    const storeUidParam = params.get("store");
 
-    // Load Workspace from Firestore
-    async function loadWorkspaceFromFirestore(uid, isPublicVisitor = false) {
+    async function loadStoreData(uid, publicMode = false) {
       try {
-        const ref = doc(db, "artifacts", APP_ID, "public", "data", "workspaces", uid);
-        const snap = await getDoc(ref);
+        const docRef = doc(db, "artifacts", APP_ID, "public", "data", "workspaces", uid);
+        const snap = await getDoc(docRef);
         if (snap.exists()) {
           const data = snap.data();
-          appConfig = { ...DEFAULT_CONFIG, ...data };
-          customDeals = Array.isArray(data.customDeals) ? data.customDeals : [];
-        } else if (!isPublicVisitor && currentUser) {
-          // Prefill defaults from Google account for new sellers
-          appConfig.curator = currentUser.displayName || "Satyam AI";
-          appConfig.avatarUrl = currentUser.photoURL || "";
-          appConfig.email = currentUser.email || "support@dealscout.ai";
+          state = { ...DEFAULT_STATE, ...data };
+          customProducts = Array.isArray(data.customProducts) ? data.customProducts : [];
+        } else if (!publicMode && currentUser) {
+          state.curator = currentUser.displayName || "Satyam AI";
+          state.avatarUrl = currentUser.photoURL || "";
+          state.email = currentUser.email || "support@dealscout.ai";
         }
-      } catch (err) {
-        console.warn("Firestore read info:", err.message);
+      } catch (e) {
+        const localSaved = localStorage.getItem("dealscout_white_local");
+        if (localSaved) {
+          try {
+            const parsed = JSON.parse(localSaved);
+            state = { ...DEFAULT_STATE, ...parsed };
+            customProducts = parsed.customProducts || [];
+          } catch (_) {}
+        }
       }
-      refreshAllViews();
+      updateUI();
     }
 
-    function refreshAllViews() {
-      applyBranding();
-      renderSpotlight();
-      renderDeals();
-      renderComparisonTable();
-      if (currentUser) {
-        populateStudioFields();
-      }
-    }
-
-    function applyBranding() {
-      document.title = `${appConfig.storeName} — Verified Affiliate & CPA Deals`;
-      document.getElementById("brandTitle").textContent = appConfig.storeName;
-      document.getElementById("brandCurator").textContent = `Curated by ${appConfig.curator}`;
-      document.getElementById("brandTagline").textContent = appConfig.tagline;
-      document.getElementById("footerBrand").textContent = appConfig.storeName;
-      document.getElementById("footerEmail").textContent = appConfig.email;
+    function updateUI() {
+      document.title = `${state.storeName} — Curated Deals Storefront`;
+      document.getElementById("brandTitle").textContent = state.storeName;
+      document.getElementById("brandCurator").textContent = `Curated by ${state.curator}`;
+      document.getElementById("footerBrand").textContent = state.storeName;
+      document.getElementById("footerEmail").textContent = state.email;
 
       const avatarBox = document.getElementById("brandAvatarBox");
-      if (appConfig.avatarUrl) {
-        avatarBox.innerHTML = `<img src="${appConfig.avatarUrl}" alt="${appConfig.curator}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='⚡'" />`;
+      if (state.avatarUrl) {
+        avatarBox.innerHTML = `<img src="${state.avatarUrl}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='DS'" />`;
       } else {
-        avatarBox.textContent = "⚡";
+        avatarBox.textContent = state.storeName.slice(0, 2).toUpperCase();
       }
+
+      renderSpotlight();
+      renderCards();
+      renderCompareTable();
     }
 
-    function resolveDealUrl(deal) {
-      if (deal.customUrl) return deal.customUrl;
-      if (deal.type === "hostinger") return appConfig.hostingerUrl || "https://www.hostinger.in/";
-      if (deal.type === "earnkaro") return appConfig.earnkaroUrl || "https://earnkaro.com/";
-      if (deal.type === "maxbounty") return appConfig.maxbountyUrl || "https://www.maxbounty.com/";
-      if (deal.type === "amazon") {
-        const tag = encodeURIComponent(appConfig.amazonTag || "dealscout-21");
-        const q = deal.amazonQuery || "best+deals";
-        return `https://www.amazon.in/s?k=${q}&tag=${tag}`;
-      }
-      return "#deals-section";
+    function getProductUrl(item) {
+      if (item.customUrl) return item.customUrl;
+      if (item.type === "hostinger") return state.hostingerUrl || "https://www.hostinger.in/";
+      if (item.type === "earnkaro") return state.earnkaroUrl || "https://earnkaro.com/";
+      if (item.type === "maxbounty") return state.maxbountyUrl || "https://www.maxbounty.com/";
+      const tag = encodeURIComponent(state.amazonTag || "dealscout-21");
+      return `https://www.amazon.in/s?k=${item.query || "best+deals"}&tag=${tag}`;
     }
 
-    function getAllDeals() {
-      return [...customDeals, ...DEFAULT_DEALS];
+    function allItems() {
+      return [...customProducts, ...BASE_PRODUCTS];
     }
 
-    // Spotlight Carousel
     function renderSpotlight() {
-      const deals = getAllDeals().slice(0, 4);
-      const d = deals[spotlightIndex % deals.length];
-      const url = resolveDealUrl(d);
-
-      document.getElementById("spotlightContent").innerHTML = `
-        <div>
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-white/10 flex items-center justify-center text-2xl">${d.icon || "🔥"}</div>
-            <div>
-              <span class="text-xs font-bold text-cyan-400">${d.network}</span>
-              <div class="text-xs text-emerald-400 font-semibold">${d.badge}</div>
-            </div>
-          </div>
-          <h3 class="text-xl font-extrabold text-white leading-snug">${d.title}</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">${d.desc}</p>
-        </div>
-        <div class="pt-4 flex items-center justify-between gap-3">
+      const items = allItems().slice(0, 4);
+      const item = items[spotIdx % items.length];
+      document.getElementById("spotlightCard").innerHTML = `
+        <div class="flex gap-4 items-center">
+          <img src="${item.img}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0" />
           <div>
-            <div class="text-[11px] text-slate-400">Offer Value</div>
-            <div class="text-base font-extrabold text-white">${d.priceText}</div>
+            <span class="text-xs font-bold text-blue-600">${item.network} • ${item.badge}</span>
+            <h3 class="font-bold text-base text-slate-900 leading-snug mt-0.5">${item.title}</h3>
+            <div class="text-sm font-extrabold text-slate-800 mt-1">${item.price}</div>
           </div>
-          <a href="${url}" target="_blank" rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg">
-            Claim Offer →
-          </a>
         </div>
+        <a href="${getProductUrl(item)}" target="_blank" rel="noopener noreferrer"
+          class="block w-full text-center py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition">
+          Claim Deal on ${item.network} →
+        </a>
       `;
-
-      document.getElementById("spotlightDots").innerHTML = deals.map((_, i) => `
-        <button onclick="spotlightIndex=${i};renderSpotlight()" class="h-2 rounded-full transition-all ${i === (spotlightIndex % deals.length) ? 'w-6 bg-cyan-400' : 'w-2 bg-white/20'}"></button>
+      document.getElementById("spotlightDots").innerHTML = items.map((_, idx) => `
+        <button onclick="spotIdx=${idx};renderSpotlight()" class="h-2 rounded-full transition-all ${idx === (spotIdx % items.length) ? 'w-5 bg-blue-600' : 'w-2 bg-slate-300'}"></button>
       `).join("");
     }
 
-    window.nextSpotlight = () => { spotlightIndex++; renderSpotlight(); };
-    window.prevSpotlight = () => { spotlightIndex = (spotlightIndex - 1 + 4) % 4; renderSpotlight(); };
-
-    // Category & Search
-    window.setCategory = (cat) => {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        btn.className = btn.dataset.cat === cat
-          ? "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 whitespace-nowrap transition"
-          : "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-panel text-slate-300 hover:text-white whitespace-nowrap transition";
-      });
-      renderDeals();
+    window.changeSpotlight = (dir) => {
+      spotIdx = (spotIdx + dir + 4) % 4;
+      renderSpotlight();
     };
 
-    window.renderDeals = () => {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = getAllDeals().filter(d => {
-        const matchCat = activeCategory === "All" || d.category === activeCategory;
-        const matchQ = !q || d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.network.toLowerCase().includes(q);
-        return matchCat && matchQ;
+    window.filterCategory = (cat) => {
+      selectedCat = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? "cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white whitespace-nowrap transition"
+          : "cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap transition";
+      });
+      renderCards();
+    };
+
+    window.renderCards = () => {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const list = allItems().filter(i => {
+        const cOk = selectedCat === "All" || i.category === selectedCat;
+        const qOk = !q || i.title.toLowerCase().includes(q) || i.network.toLowerCase().includes(q);
+        return cOk && qOk;
       });
 
-      const grid = document.getElementById("dealsGrid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 glass-panel rounded-2xl text-slate-400">No deals matched your search. Try another keyword or click "All Deals".</div>`;
+      const box = document.getElementById("cardsContainer");
+      if (!list.length) {
+        box.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">No deals matched your search. Click "All Deals" to reset filters.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(d => {
-        const url = resolveDealUrl(d);
-        return `
-          <article class="deal-card glass-panel rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">${d.network}</span>
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${d.badge}</span>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl mb-3">
-                ${d.icon || "⚡"}
-              </div>
-              <h3 class="font-bold text-base text-white leading-snug mb-2">${d.title}</h3>
-              <p class="text-xs text-slate-400 leading-relaxed mb-4">${d.desc}</p>
+      box.innerHTML = list.map(i => `
+        <div class="deal-card bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-slate-100">
+              <img src="${i.img}" alt="${i.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white shadow-xs">${i.badge}</span>
+              <span class="absolute top-3 right-3 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/95 text-slate-800 border border-slate-200">${i.network}</span>
             </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-white">${d.priceText}</div>
-                <div class="text-[11px] text-amber-400">${d.rating || "4.8 ★"}</div>
-              </div>
-              <a href="${url}" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
-                Claim Deal →
-              </a>
+            <div class="p-4">
+              <h3 class="font-bold text-sm text-slate-900 leading-snug mb-1.5">${i.title}</h3>
+              <div class="text-xs text-amber-600 font-semibold">${i.rating || "4.8 ★ Verified"}</div>
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+          <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-sm text-slate-900">${i.price}</span>
+            <a href="${getProductUrl(i)}" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+              Check Deal →
+            </a>
+          </div>
+        </div>
+      `).join("");
     };
 
-    function renderComparisonTable() {
+    function renderCompareTable() {
       const rows = [
-        { name: "Hostinger Cloud", best: "Websites, Blogs & AI Apps", benefit: "Up to 75% Off + Free Domain", speed: "Instant Setup", url: resolveDealUrl({ type: "hostinger" }) },
-        { name: "Amazon Deals", best: "Electronics, Gadgets & Home", benefit: "Up to 65% Off + Prime Delivery", speed: "1-Click Checkout", url: resolveDealUrl({ type: "amazon", amazonQuery: "electronics+deals" }) },
-        { name: "EarnKaro Cashback", best: "Fashion, Beauty & Daily Shopping", benefit: "Flat 10%–18% Extra Cashback", speed: "Direct Bank Payout", url: resolveDealUrl({ type: "earnkaro" }) },
-        { name: "MaxBounty CPA", best: "Free Trials, Rewards & Vouchers", benefit: "$5–$50 Verified Partner Rewards", speed: "Zero Purchase Needed", url: resolveDealUrl({ type: "maxbounty" }) }
+        { name: "Amazon Deals", cat: "Electronics, Audio & Home", benefit: "Up to 68% Off + Prime Delivery", speed: "Instant Checkout", url: getProductUrl({ type: "amazon" }) },
+        { name: "Hostinger Hosting", cat: "Cloud, WordPress & VPS", benefit: "75% Off + Free Domain Name", speed: "1-Click Setup", url: getProductUrl({ type: "hostinger" }) },
+        { name: "EarnKaro Cashback", cat: "Fashion, Beauty & Daily Needs", benefit: "Flat 12%–18% Extra Cashback", speed: "Direct Bank Payout", url: getProductUrl({ type: "earnkaro" }) },
+        { name: "MaxBounty CPA", cat: "Rewards, Surveys & Free Trials", benefit: "$5–$50 Verified Partner Rewards", speed: "Zero Purchase Needed", url: getProductUrl({ type: "maxbounty" }) }
       ];
-
-      document.getElementById("comparisonBody").innerHTML = rows.map(r => `
-        <tr class="hover:bg-white/[0.02] transition">
-          <td class="py-4 px-5 font-bold text-white">${r.name}</td>
-          <td class="py-4 px-5 text-slate-300">${r.best}</td>
-          <td class="py-4 px-5 text-emerald-400 font-semibold">${r.benefit}</td>
-          <td class="py-4 px-5 text-slate-400">${r.speed}</td>
-          <td class="py-4 px-5 text-right">
-            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30">
-              Activate →
-            </a>
+      document.getElementById("compareTableBody").innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3.5 px-5 font-bold text-slate-900">${r.name}</td>
+          <td class="py-3.5 px-5 text-slate-600">${r.cat}</td>
+          <td class="py-3.5 px-5 text-emerald-700 font-semibold">${r.benefit}</td>
+          <td class="py-3.5 px-5 text-slate-500">${r.speed}</td>
+          <td class="py-3.5 px-5 text-right">
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs hover:bg-blue-100">Open Offer →</a>
           </td>
         </tr>
       `).join("");
@@ -839,349 +746,273 @@
     // DealBot AI
     window.scrollToBot = () => {
       document.getElementById("dealbot-section").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("chatInput").focus();
+      document.getElementById("botInput").focus();
     };
 
-    window.toggleVoiceReadout = () => {
-      voiceEnabled = !voiceEnabled;
-      const btn = document.getElementById("voiceToggleBtn");
-      btn.textContent = voiceEnabled ? "🔊 Voice Reply: ON" : "🔊 Voice Reply: OFF";
-      btn.classList.toggle("text-cyan-300", voiceEnabled);
+    window.toggleVoice = () => {
+      voiceReply = !voiceReply;
+      document.getElementById("voiceBtn").textContent = voiceReply ? "🔊 Voice Reply: ON" : "🔊 Voice Reply: OFF";
     };
 
-    function speakText(text) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      window.speechSynthesis.speak(utter);
-    }
-
-    window.askQuick = (q) => {
-      document.getElementById("chatInput").value = q;
-      window.handleChatSubmit(new Event("submit"));
+    window.quickAsk = (text) => {
+      document.getElementById("botInput").value = text;
+      window.sendBotQuery(new Event("submit"));
     };
 
-    window.handleChatSubmit = (e) => {
+    window.sendBotQuery = (e) => {
       e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
+      const inp = document.getElementById("botInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
 
-      appendMessage("user", text);
-      const q = text.toLowerCase();
+      const box = document.getElementById("botMessages");
+      box.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 max-w-md">${txt}</div></div>`;
 
-      let reply = "";
-      let matchedDeal = DEFAULT_DEALS[0];
+      const q = txt.toLowerCase();
+      let pick = BASE_PRODUCTS[0];
+      if (q.includes("host") || q.includes("domain") || q.includes("server")) pick = BASE_PRODUCTS[1];
+      else if (q.includes("cashback") || q.includes("earnkaro") || q.includes("shop")) pick = BASE_PRODUCTS[2];
+      else if (q.includes("reward") || q.includes("cpa") || q.includes("free")) pick = BASE_PRODUCTS[3];
 
-      if (q.includes("host") || q.includes("server") || q.includes("domain") || q.includes("website")) {
-        matchedDeal = DEFAULT_DEALS[0];
-        reply = `For websites or AI apps, <strong>Hostinger Cloud Hosting</strong> is our #1 pick right now—up to <strong>75% OFF + Free Domain</strong> starting at ₹149/mo.`;
-      } else if (q.includes("tech") || q.includes("earbud") || q.includes("gadget") || q.includes("amazon") || q.includes("laptop")) {
-        matchedDeal = DEFAULT_DEALS[1];
-        reply = `Check out today's <strong>Amazon Mega Electronics Sale</strong> with up to <strong>65% OFF</strong> on wireless ANC earbuds, smartwatches, and desk accessories.`;
-      } else if (q.includes("cashback") || q.includes("fashion") || q.includes("earnkaro") || q.includes("shop")) {
-        matchedDeal = DEFAULT_DEALS[2];
-        reply = `You can earn <strong>12% to 18% extra profit cashback</strong> on Myntra, Ajio, and Flipkart orders through our verified <strong>EarnKaro Cashback</strong> link.`;
-      } else {
-        matchedDeal = DEFAULT_DEALS[3];
-        reply = `Want zero-spend rewards? Explore our <strong>CPA & Gift Card Rewards Vault</strong> where verified partner signups unlock $5–$50 digital vouchers.`;
-      }
-
-      const dealUrl = resolveDealUrl(matchedDeal);
+      const replyText = `Top verified match: ${pick.title} (${pick.badge} — ${pick.price}).`;
       setTimeout(() => {
-        appendMessage("bot", `${reply}<br><a href="${dealUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">Open ${matchedDeal.network} Offer →</a>`);
-        speakText(reply.replace(/<[^>]*>/g, ""));
-      }, 250);
+        box.innerHTML += `
+          <div class="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-none p-3.5 max-w-xl">
+            Top verified match: <strong>${pick.title}</strong> (${pick.badge} — ${pick.price}).<br>
+            <a href="${getProductUrl(pick)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Claim on ${pick.network} →</a>
+          </div>`;
+        box.scrollTop = box.scrollHeight;
+        if (voiceReply && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(replyText));
+        }
+      }, 200);
     };
-
-    function appendMessage(sender, html) {
-      const box = document.getElementById("chatBox");
-      const div = document.createElement("div");
-      if (sender === "user") {
-        div.className = "flex justify-end";
-        div.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-md">${html}</div>`;
-      } else {
-        div.className = "flex items-start gap-3";
-        div.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-sm shrink-0">🤖</div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-200 max-w-2xl">${html}</div>
-        `;
-      }
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
 
     // Auth Modal Controls
-    window.handleHeaderStudioClick = () => {
-      if (currentUser) {
-        openStudioModal();
-      } else {
-        openAuthModal();
+    window.openPortalOrStudio = () => {
+      if (currentUser || isDemoMode) openStudio();
+      else {
+        document.getElementById("authErrorMsg").classList.add("hidden");
+        document.getElementById("authModal").classList.remove("hidden");
       }
     };
+    window.closeAuthModal = () => document.getElementById("authModal").classList.add("hidden");
 
-    window.openAuthOrStudio = () => {
-      if (currentUser) openStudioModal();
-      else openAuthModal();
+    window.switchAuthTab = (mode) => {
+      authTabMode = mode;
+      document.getElementById("tabSignIn").className = mode === "signin" ? "py-2 rounded-lg bg-white text-slate-900 shadow-xs transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("tabRegister").className = mode === "register" ? "py-2 rounded-lg bg-white text-slate-900 shadow-xs transition" : "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      document.getElementById("loginSubmitBtn").textContent = mode === "signin" ? "Sign In to Seller Studio" : "Create Free Seller Account";
     };
 
-    window.openAuthModal = () => {
-      document.getElementById("authErrorBox").classList.add("hidden");
-      document.getElementById("authModal").classList.remove("hidden");
-    };
-
-    window.closeAuthModal = () => {
-      document.getElementById("authModal").classList.add("hidden");
-    };
-
-    window.setAuthMode = (mode) => {
-      authMode = mode;
-      const signBtn = document.getElementById("modeSignInBtn");
-      const regBtn = document.getElementById("modeRegisterBtn");
-      const submitBtn = document.getElementById("emailAuthSubmitBtn");
-
-      if (mode === "signin") {
-        signBtn.className = "py-2 rounded-lg bg-cyan-500 text-slate-950 transition";
-        regBtn.className = "py-2 rounded-lg text-slate-300 hover:text-white transition";
-        submitBtn.textContent = "Sign In to Seller Studio";
-      } else {
-        regBtn.className = "py-2 rounded-lg bg-cyan-500 text-slate-950 transition";
-        signBtn.className = "py-2 rounded-lg text-slate-300 hover:text-white transition";
-        submitBtn.textContent = "Create Free Seller Account";
-      }
-    };
-
-    function showAuthError(msg) {
-      const box = document.getElementById("authErrorBox");
-      box.textContent = msg;
-      box.classList.remove("hidden");
+    function showLoginErr(msg) {
+      const el = document.getElementById("authErrorMsg");
+      el.textContent = msg;
+      el.classList.remove("hidden");
     }
 
-    window.signInWithGoogleAccount = async () => {
-      try {
-        document.getElementById("authErrorBox").classList.add("hidden");
-        await signInWithPopup(auth, googleProvider);
-        closeAuthModal();
-        openStudioModal();
-      } catch (err) {
-        showAuthError(`Google Sign-In Error: ${err.message}`);
-      }
-    };
-
-    window.handleEmailAuth = async (e) => {
+    window.submitEmailLogin = async (e) => {
       e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      document.getElementById("authErrorBox").classList.add("hidden");
-
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      document.getElementById("authErrorMsg").classList.add("hidden");
       try {
-        if (authMode === "register") {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
+        if (authTabMode === "register") await createUserWithEmailAndPassword(auth, email, pass);
+        else await signInWithEmailAndPassword(auth, email, pass);
         closeAuthModal();
-        openStudioModal();
+        openStudio();
       } catch (err) {
-        showAuthError(err.message);
+        showLoginErr(err.message);
       }
     };
 
-    window.logoutSeller = async () => {
-      await signOut(auth);
+    window.loginWithGoogle = async () => {
+      document.getElementById("authErrorMsg").classList.add("hidden");
+      try {
+        await signInWithPopup(auth, provider);
+        closeAuthModal();
+        openStudio();
+      } catch (err) {
+        showLoginErr(err.message);
+      }
+    };
+
+    window.openDemoStudio = () => {
+      isDemoMode = true;
+      closeAuthModal();
+      openStudio();
+    };
+
+    window.signOutSeller = async () => {
+      isDemoMode = false;
+      if (currentUser) await signOut(auth);
       closeStudioModal();
     };
 
     // Studio Modal Controls
-    window.openStudioModal = () => {
-      if (!currentUser) {
-        openAuthModal();
-        return;
-      }
-      populateStudioFields();
-      document.getElementById("studioModal").classList.remove("hidden");
-    };
+    window.openStudio = () => {
+      document.getElementById("studioSubtitle").textContent = currentUser
+        ? `Signed in as ${currentUser.displayName || "Seller"} (${currentUser.email})`
+        : "Demo Mode (Local Preview)";
 
-    window.closeStudioModal = () => {
-      document.getElementById("studioModal").classList.add("hidden");
-    };
-
-    window.switchStudioTab = (tab) => {
-      ["links", "adddeal", "social", "saas"].forEach(t => {
-        document.getElementById(`studioTab-${t}`).classList.toggle("hidden", t !== tab);
-        const btn = document.getElementById(`tabBtn-${t}`);
-        btn.className = t === tab
-          ? "studio-tab px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950"
-          : "studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300";
-      });
-    };
-
-    function populateStudioFields() {
-      if (!currentUser) return;
-      document.getElementById("studioUserEmail").textContent = `${currentUser.displayName || "Seller"} (${currentUser.email})`;
       const photoEl = document.getElementById("studioUserPhoto");
-      if (currentUser.photoURL) {
+      if (currentUser && currentUser.photoURL) {
         photoEl.src = currentUser.photoURL;
         photoEl.classList.remove("hidden");
       } else {
         photoEl.classList.add("hidden");
       }
 
-      document.getElementById("cfgStoreName").value = appConfig.storeName;
-      document.getElementById("cfgCurator").value = appConfig.curator;
-      document.getElementById("cfgAvatar").value = appConfig.avatarUrl || currentUser.photoURL || "";
-      document.getElementById("cfgEmail").value = appConfig.email || currentUser.email || "";
-      document.getElementById("cfgAmazonTag").value = appConfig.amazonTag;
-      document.getElementById("cfgHostinger").value = appConfig.hostingerUrl;
-      document.getElementById("cfgEarnKaro").value = appConfig.earnkaroUrl;
-      document.getElementById("cfgMaxBounty").value = appConfig.maxbountyUrl;
+      document.getElementById("inStoreName").value = state.storeName;
+      document.getElementById("inCurator").value = state.curator;
+      document.getElementById("inAvatar").value = state.avatarUrl || "";
+      document.getElementById("inEmail").value = state.email;
+      document.getElementById("inAmazon").value = state.amazonTag;
+      document.getElementById("inEarnKaro").value = state.earnkaroUrl;
+      document.getElementById("inHostinger").value = state.hostingerUrl;
+      document.getElementById("inMaxBounty").value = state.maxbountyUrl;
 
-      const baseUrl = window.location.origin + window.location.pathname;
-      const shareUrl = `${baseUrl}?store=${currentUser.uid}`;
-      document.getElementById("generatedShareUrl").value = shareUrl;
-      document.getElementById("previewStoreLink").href = shareUrl;
-
-      document.getElementById("fbCaption").value = `🔥 Today's Verified Mega Deals & Cashback Offers are LIVE on ${appConfig.storeName}! Save up to 75% on Hosting, Tech & Daily Shopping 👉 ${shareUrl}`;
-      document.getElementById("igCaption").value = `Here is your direct VIP deals link from ${appConfig.storeName} ⚡ Grab today's top discounts & cashback rewards here: ${shareUrl}`;
+      const base = window.location.origin + window.location.pathname;
+      const uid = currentUser ? currentUser.uid : "demo";
+      const shareUrl = `${base}?store=${uid}`;
+      document.getElementById("publicStoreUrlInput").value = shareUrl;
+      document.getElementById("openPublicStoreLink").href = shareUrl;
+      document.getElementById("socialCaptionBox").value = `🔥 Today's Verified Mega Deals & Cashback Offers are LIVE on ${state.storeName}! Check top discounts here 👉 ${shareUrl}`;
 
       renderCustomDealsManager();
-    }
+      document.getElementById("studioModal").classList.remove("hidden");
+    };
+    window.closeStudioModal = () => document.getElementById("studioModal").classList.add("hidden");
 
-    window.saveWorkspaceToCloud = async () => {
-      if (!currentUser) return;
-      const statusEl = document.getElementById("saveStatusMsg");
-      statusEl.textContent = "Saving to Firebase Cloud...";
-      statusEl.className = "text-xs font-semibold text-cyan-300";
-
-      appConfig.storeName = document.getElementById("cfgStoreName").value.trim() || "DealScout AI";
-      appConfig.curator = document.getElementById("cfgCurator").value.trim() || "Satyam AI";
-      appConfig.avatarUrl = document.getElementById("cfgAvatar").value.trim();
-      appConfig.email = document.getElementById("cfgEmail").value.trim() || currentUser.email;
-      appConfig.amazonTag = document.getElementById("cfgAmazonTag").value.trim() || "dealscout-21";
-      appConfig.hostingerUrl = document.getElementById("cfgHostinger").value.trim() || "https://www.hostinger.in/";
-      appConfig.earnkaroUrl = document.getElementById("cfgEarnKaro").value.trim() || "https://earnkaro.com/";
-      appConfig.maxbountyUrl = document.getElementById("cfgMaxBounty").value.trim() || "https://www.maxbounty.com/";
-
-      try {
-        const ref = doc(db, "artifacts", APP_ID, "public", "data", "workspaces", currentUser.uid);
-        await setDoc(ref, {
-          ...appConfig,
-          customDeals,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-
-        refreshAllViews();
-        statusEl.textContent = "✅ Saved & Synced to Cloud!";
-        statusEl.className = "text-xs font-semibold text-emerald-400";
-      } catch (err) {
-        statusEl.textContent = `⚠️ Save Error: ${err.message} (Check Firestore Rules)`;
-        statusEl.className = "text-xs font-semibold text-rose-400";
-      }
+    window.switchStudioSection = (sec) => {
+      ["brand", "deals", "license"].forEach(s => {
+        document.getElementById(`sSec-${s}`).classList.toggle("hidden", s !== sec);
+        document.getElementById(`sTab-${s}`).className = s === sec
+          ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white"
+          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
+      });
     };
 
-    window.addCustomDealToCloud = async () => {
-      const title = document.getElementById("newTitle").value.trim();
-      const category = document.getElementById("newCat").value;
-      const badge = document.getElementById("newBadge").value.trim() || "Hot Deal";
-      const network = document.getElementById("newNetwork").value.trim() || "Partner";
-      const customUrl = document.getElementById("newUrl").value.trim();
+    window.saveSellerWorkspace = async () => {
+      state.storeName = document.getElementById("inStoreName").value.trim() || "DealScout AI";
+      state.curator = document.getElementById("inCurator").value.trim() || "Satyam AI";
+      state.avatarUrl = document.getElementById("inAvatar").value.trim();
+      state.email = document.getElementById("inEmail").value.trim() || "support@dealscout.ai";
+      state.amazonTag = document.getElementById("inAmazon").value.trim() || "dealscout-21";
+      state.earnkaroUrl = document.getElementById("inEarnKaro").value.trim() || "https://earnkaro.com/";
+      state.hostingerUrl = document.getElementById("inHostinger").value.trim() || "https://www.hostinger.in/";
+      state.maxbountyUrl = document.getElementById("inMaxBounty").value.trim() || "https://www.maxbounty.com/";
 
-      if (!title || !customUrl) {
-        alert("Please enter both Deal Title and Direct Affiliate URL.");
-        return;
+      localStorage.setItem("dealscout_white_local", JSON.stringify({ ...state, customProducts }));
+
+      const fb = document.getElementById("saveFeedback");
+      if (currentUser) {
+        fb.textContent = "Syncing to Firebase Cloud...";
+        fb.className = "text-xs font-semibold text-blue-600";
+        try {
+          const ref = doc(db, "artifacts", APP_ID, "public", "data", "workspaces", currentUser.uid);
+          await setDoc(ref, { ...state, customProducts, updatedAt: new Date().toISOString() }, { merge: true });
+          fb.textContent = "✅ Saved & Synced to Firebase Cloud!";
+          fb.className = "text-xs font-semibold text-emerald-600";
+        } catch (err) {
+          fb.textContent = `⚠️ Cloud Error: ${err.message} (Publish Firestore Rules)`;
+          fb.className = "text-xs font-semibold text-rose-600";
+        }
+      } else {
+        fb.textContent = "✅ Saved in Demo Mode!";
+        fb.className = "text-xs font-semibold text-emerald-600";
       }
+      updateUI();
+    };
 
-      customDeals.unshift({
+    window.publishCustomProduct = async () => {
+      const title = document.getElementById("dTitle").value.trim();
+      const category = document.getElementById("dCat").value;
+      const img = document.getElementById("dImg").value.trim() || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
+      const badge = document.getElementById("dBadge").value.trim() || "Hot Deal";
+      const customUrl = document.getElementById("dUrl").value.trim();
+      if (!title || !customUrl) return alert("Please enter Deal Title and Affiliate URL.");
+
+      customProducts.unshift({
         id: "c_" + Date.now(),
         title,
         category,
-        network,
+        network: "Featured",
         badge,
-        priceText: "Verified Offer",
-        rating: "5.0 ★",
-        desc: `Handpicked special offer curated by ${appConfig.curator}.`,
-        icon: "🔥",
+        price: "Special Offer",
+        rating: "5.0 ★ Verified",
+        img,
         customUrl
       });
 
-      document.getElementById("newTitle").value = "";
-      document.getElementById("newBadge").value = "";
-      document.getElementById("newUrl").value = "";
+      document.getElementById("dTitle").value = "";
+      document.getElementById("dImg").value = "";
+      document.getElementById("dBadge").value = "";
+      document.getElementById("dUrl").value = "";
 
-      await saveWorkspaceToCloud();
+      await saveSellerWorkspace();
       renderCustomDealsManager();
     };
 
-    window.deleteCustomDeal = async (id) => {
-      customDeals = customDeals.filter(d => d.id !== id);
-      await saveWorkspaceToCloud();
+    window.deleteCustomProduct = async (id) => {
+      customProducts = customProducts.filter(item => item.id !== id);
+      await saveSellerWorkspace();
       renderCustomDealsManager();
     };
 
     function renderCustomDealsManager() {
       const box = document.getElementById("customDealsList");
-      if (!customDeals.length) {
-        box.innerHTML = `<p class="text-xs text-slate-400">No custom deals added yet. Built-in Amazon, Hostinger, EarnKaro & MaxBounty deals automatically use your saved affiliate tags above.</p>`;
+      if (!customProducts.length) {
+        box.innerHTML = `<p class="text-xs text-slate-500">No custom deals added yet. Default Amazon, Hostinger, EarnKaro & MaxBounty cards automatically use your saved affiliate links.</p>`;
         return;
       }
-      box.innerHTML = customDeals.map(d => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian border border-white/10 text-xs">
-          <div>
-            <span class="font-bold text-white">${d.title}</span>
-            <span class="ml-2 px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">${d.network}</span>
-          </div>
-          <button onclick="deleteCustomDeal('${d.id}')" class="text-rose-400 hover:underline font-semibold">Delete</button>
+      box.innerHTML = customProducts.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-bold text-slate-800">${item.title} (${item.badge})</span>
+          <button onclick="deleteCustomProduct('${item.id}')" class="text-rose-600 font-semibold hover:underline">Delete</button>
         </div>
       `).join("");
     }
 
-    window.copyWhiteLabelLink = () => {
-      const el = document.getElementById("generatedShareUrl");
+    window.copyPublicStoreUrl = () => {
+      const el = document.getElementById("publicStoreUrlInput");
       el.select();
       navigator.clipboard.writeText(el.value);
-      alert("✅ Public White-Label URL copied! Share it on Facebook, Instagram, Threads, or with clients.");
+      alert("✅ Public Storefront URL copied!");
     };
 
-    window.copyCaption = (id) => {
+    window.copyTextEl = (id) => {
       const el = document.getElementById(id);
       el.select();
       navigator.clipboard.writeText(el.value);
       alert("✅ Copied to clipboard!");
     };
 
-    // Auth Listener & Boot
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const label = document.getElementById("authActionLabel");
-
-      if (user) {
-        label.textContent = "Seller Studio";
-        if (!publicStoreUid) {
-          await loadWorkspaceFromFirestore(user.uid, false);
-        }
-      } else {
-        label.textContent = "Seller Login / Studio";
+      document.getElementById("headerStudioLabel").textContent = user ? "Seller Studio" : "Seller Login / Register";
+      if (user && !storeUidParam) {
+        await loadStoreData(user.uid, false);
       }
     });
 
-    // Initial Boot
-    if (publicStoreUid) {
-      document.getElementById("authActionBtn").classList.add("hidden");
-      loadWorkspaceFromFirestore(publicStoreUid, true);
+    if (storeUidParam) {
+      document.getElementById("headerStudioBtn").classList.add("hidden");
+      loadStoreData(storeUidParam, true);
     } else {
-      refreshAllViews();
+      updateUI();
     }
 
-    setInterval(() => { spotlightIndex++; renderSpotlight(); }, 5000);
+    setInterval(() => { spotIdx++; renderSpotlight(); }, 5000);
     let secs = 4 * 3600 + 59 * 60 + 42;
     setInterval(() => {
       secs = secs > 0 ? secs - 1 : 17999;
       const h = String(Math.floor(secs / 3600)).padStart(2, "0");
       const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
       const s = String(secs % 60).padStart(2, "0");
-      document.getElementById("spotlightTimer").textContent = `Ends in ${h}:${m}:${s}`;
+      document.getElementById("spotlightTimer").textContent = `${h}:${m}:${s}`;
     }, 1000);
   </script>
 </body>
